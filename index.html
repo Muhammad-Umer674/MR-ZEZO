@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR ZEZO – Pizza & Burgers | Multan</title>
+<meta name="description" content="MR ZEZO Pizza & Burgers — Multan's go-to spot for signature pizzas, loaded burgers, pasta & wings. Order online via WhatsApp, dine-in or delivery. Opens daily at 4 PM.">
+<meta name="theme-color" content="#1A1A1A">
+<meta property="og:title" content="MR ZEZO – Pizza & Burgers | Multan">
+<meta property="og:description" content="Signature pizzas, loaded burgers, pasta & wings — order online via WhatsApp. Opens daily at 4 PM in Multan.">
+<meta property="og:type" content="restaurant.menu">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #FF3D00; --ember: #FF6D00; --gold: #FFC107;
+    --smoke: #1A1A1A; --ash: #2C2C2C; --cream: #F5F0E8;
+    --white: #FFFFFF; --muted: #888888; --radius: 4px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--smoke); color: var(--cream); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(26,26,26,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid #333; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: 'Anton', sans-serif; font-size: 1.6rem; color: var(--white); letter-spacing: 1px; text-decoration: none; }
+  .nav-logo span { color: var(--fire); }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; padding: 0 1rem; height: 64px; display: flex; align-items: center; border-bottom: 2px solid transparent; }
+  .nav-links a:hover, .nav-links a.active { color: var(--fire); border-bottom-color: var(--fire); }
+  .nav-cta { background: var(--fire); color: var(--white); padding: 0.5rem 1.2rem; border-radius: var(--radius); font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--ember); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--cream); display: block; transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99; background: rgba(20,20,20,0.99); backdrop-filter: blur(12px); border-bottom: 1px solid #333; flex-direction: column; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: #ccc; text-decoration: none; font-size: 1rem; font-weight: 500; padding: 1rem 5%; border-bottom: 1px solid #2a2a2a; transition: color 0.2s, background 0.2s; display: block; }
+  .mobile-menu a.active { color: var(--fire); }
+  .mobile-menu a:hover { color: var(--fire); background: rgba(255,61,0,0.07); }
+  .mobile-menu .mob-cta { margin: 0.8rem 5%; background: var(--fire); color: var(--white) !important; border-radius: 4px; text-align: center; font-weight: 700 !important; border-bottom: none !important; border-radius: 4px; }
+
+  /* BUTTONS */
+  .btn-primary { background: var(--fire); color: var(--white); padding: 0.9rem 2rem; border-radius: var(--radius); font-weight: 700; text-decoration: none; font-size: 0.95rem; letter-spacing: 0.5px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-primary:hover { background: var(--ember); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,61,0,0.35); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.25); color: var(--cream); padding: 0.9rem 2rem; border-radius: var(--radius); font-weight: 600; text-decoration: none; font-size: 0.95rem; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-outline:hover { border-color: var(--fire); color: var(--fire); }
+
+  /* SECTION HEADERS */
+  .section-tag { display: inline-block; color: var(--fire); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.7rem; }
+  .section-title { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); text-transform: uppercase; color: var(--white); line-height: 1; }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 40%, #2c1400 100%); display: flex; align-items: center; padding: 100px 5% 60px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 50%; background: radial-gradient(ellipse at 70% 50%, rgba(255,61,0,0.18) 0%, transparent 70%); pointer-events: none; }
+  .hero-emoji { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 22vw; line-height: 1; opacity: 0.12; pointer-events: none; user-select: none; }
+  .hero-content { max-width: 680px; position: relative; z-index: 2; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,61,0,0.15); border: 1px solid rgba(255,61,0,0.3); color: var(--fire); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Anton', sans-serif; font-size: clamp(3.5rem, 9vw, 7rem); line-height: 0.9; text-transform: uppercase; color: var(--white); margin-bottom: 0.3rem; }
+  .hero h1 .red { color: var(--fire); }
+  .hero-tagline { font-size: clamp(1rem, 2.5vw, 1.4rem); color: #aaa; margin: 1.5rem 0 2.5rem; font-weight: 300; max-width: 480px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid #333; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--fire); line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+  /* PAGE HERO (inner pages) */
+  .page-hero { padding: 120px 5% 60px; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 60%, #2c1400 100%); border-bottom: 1px solid #333; }
+  .page-hero .section-tag { margin-bottom: 0.5rem; }
+  .page-hero h1 { font-family: 'Anton', sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); text-transform: uppercase; color: var(--white); line-height: 1; margin-bottom: 0.8rem; }
+  .page-hero h1 span { color: var(--fire); }
+  .page-hero p { color: #aaa; font-size: 1rem; max-width: 500px; }
+
+  /* MENU */
+  .menu-section { padding: 4rem 5%; }
+  .menu-tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .tab-btn { background: var(--ash); color: #aaa; border: none; cursor: pointer; padding: 0.55rem 1.3rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+  .tab-btn.active, .tab-btn:hover { background: var(--fire); color: var(--white); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .menu-card { background: var(--ash); border: 1px solid #333; border-radius: 8px; overflow: hidden; transition: all 0.25s; }
+  .menu-card:hover { transform: translateY(-4px); border-color: var(--fire); box-shadow: 0 12px 32px rgba(255,61,0,0.15); }
+  .menu-card-img { width: 100%; height: 160px; background: linear-gradient(135deg, #3a1a00, #1a0a00); display: flex; align-items: center; justify-content: center; font-size: 4.5rem; }
+  .menu-card-body { padding: 1.2rem; }
+  .menu-card-name { font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 0.35rem; }
+  .menu-card-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-card-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--gold); }
+  .add-btn { background: var(--fire); color: var(--white); border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+  .add-btn:hover { background: var(--ember); transform: scale(1.1); }
+  .badge-new { background: var(--gold); color: #000; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.5rem; vertical-align: middle; }
+  .badge-hot { background: var(--fire); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.5rem; vertical-align: middle; }
+
+  /* CART */
+  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--fire); padding: 1rem 5%; display: flex; align-items: center; justify-content: space-between; transform: translateY(100%); transition: transform 0.3s ease; box-shadow: 0 -4px 20px rgba(255,61,0,0.4); }
+  .cart-bar.visible { transform: translateY(0); }
+  .cart-info { color: var(--white); font-weight: 600; }
+  .cart-info .count { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; margin-right: 0.5rem; }
+  .view-cart-btn { background: var(--white); color: var(--fire); border: none; cursor: pointer; padding: 0.6rem 1.5rem; border-radius: var(--radius); font-weight: 700; font-size: 0.9rem; font-family: 'Inter', sans-serif; }
+
+  /* CART MODAL */
+  .modal-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .cart-modal { background: var(--ash); width: 100%; max-width: 540px; max-height: 90vh; border-radius: 16px 16px 0 0; overflow: hidden; display: flex; flex-direction: column; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .cart-modal-header { padding: 1.5rem; border-bottom: 1px solid #444; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .cart-modal-header h3 { font-family: 'Anton', sans-serif; font-size: 1.5rem; color: var(--white); }
+  .close-btn { background: none; border: none; color: #aaa; cursor: pointer; font-size: 1.5rem; line-height: 1; }
+  .cart-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .cart-items { padding: 1rem 1.5rem; }
+  .cart-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #3a3a3a; }
+  .cart-item-emoji { font-size: 2.2rem; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; color: var(--white); font-size: 0.95rem; }
+  .cart-item-price { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+  .cart-qty { display: flex; align-items: center; gap: 0.6rem; }
+  .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #555; background: var(--smoke); color: var(--cream); cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .qty-btn:hover { border-color: var(--fire); color: var(--fire); }
+  .qty-num { font-weight: 600; color: var(--white); min-width: 20px; text-align: center; }
+  .cart-footer { padding: 1.2rem 1.5rem 1.5rem; border-top: 1px solid #444; flex-shrink: 0; background: var(--ash); }
+  .cart-note-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .cart-note { width: 100%; background: var(--smoke); border: 1px solid #444; border-radius: var(--radius); color: var(--cream); padding: 0.7rem; font-family: 'Inter', sans-serif; font-size: 0.85rem; resize: none; margin-bottom: 1rem; }
+  .cart-note:focus { outline: none; border-color: var(--fire); }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .cart-row-label { font-size: 0.85rem; color: #888; }
+  .cart-row-val { font-size: 0.9rem; color: #aaa; }
+  .cart-divider { border: none; border-top: 1px solid #444; margin: 0.8rem 0; }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .cart-total-label { font-weight: 600; color: #aaa; }
+  .cart-total-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); }
+  .whatsapp-btn { width: 100%; padding: 1rem; background: #25D366; color: var(--white); border: none; cursor: pointer; border-radius: 8px; font-size: 1rem; font-weight: 700; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.6rem; transition: all 0.2s; text-decoration: none; }
+  .whatsapp-btn:hover { background: #1ebe5a; transform: translateY(-2px); }
+  .empty-cart { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .empty-cart .icon { font-size: 4rem; margin-bottom: 1rem; }
+
+  /* INFO PAGE */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+  .info-card { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 2rem; transition: border-color 0.2s; }
+  .info-card:hover { border-color: var(--fire); }
+  .info-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .info-title { font-weight: 700; color: var(--white); font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .info-text { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .info-text a { color: var(--fire); text-decoration: none; }
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table td { padding: 0.6rem 0; border-bottom: 1px solid #333; font-size: 0.9rem; color: #bbb; }
+  .hours-table td:first-child { color: var(--cream); font-weight: 500; }
+  .hours-table td:last-child { text-align: right; }
+  .hours-table tr:last-child td { border-bottom: none; }
+  .open-tag { background: rgba(37,211,102,0.15); color: #25D366; font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.5rem; }
+
+  /* ABOUT PAGE */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 4rem; }
+  .about-text h2 { font-family: 'Anton', sans-serif; font-size: 2rem; color: var(--white); text-transform: uppercase; margin-bottom: 1rem; }
+  .about-text p { color: #aaa; line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .about-stat { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 1.5rem; text-align: center; }
+  .about-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--fire); line-height: 1; }
+  .about-stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem; }
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .value-card { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 1.5rem; }
+  .value-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .value-title { font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+  .value-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .review-card { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 1.5rem; }
+  .review-card-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .reviewer-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--fire), var(--ember)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--white); font-size: 1.1rem; flex-shrink: 0; }
+  .reviewer-name { font-weight: 600; color: var(--white); font-size: 0.95rem; }
+  .reviewer-meta { font-size: 0.75rem; color: var(--muted); }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .review-text { font-size: 0.85rem; color: #bbb; line-height: 1.6; }
+  .rating-summary { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 2rem; display: flex; gap: 3rem; align-items: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .rating-big { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--fire); line-height: 1; }
+  .stars { color: var(--gold); font-size: 1.3rem; }
+
+  /* CONTACT PAGE */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info-list { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 1.2rem; transition: border-color 0.2s; }
+  .contact-item:hover { border-color: var(--fire); }
+  .contact-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+  .contact-value { color: var(--cream); font-weight: 500; font-size: 0.95rem; }
+  .contact-value a { color: var(--fire); text-decoration: none; }
+  .map-box { background: var(--ash); border: 1px solid #333; border-radius: 12px; overflow: hidden; height: 350px; }
+  .map-box iframe { width: 100%; height: 100%; border: none; }
+  .wa-big-btn { display: flex; align-items: center; justify-content: center; gap: 0.8rem; background: #25D366; color: var(--white); text-decoration: none; padding: 1.1rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem; transition: all 0.2s; margin-top: 1.5rem; }
+  .wa-big-btn:hover { background: #1ebe5a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+
+  /* FOOTER */
+  footer { background: #111; border-top: 1px solid #2a2a2a; padding: 3rem 5%; display: flex; flex-direction: column; gap: 1.5rem; align-items: center; text-align: center; }
+  .footer-logo { font-family: 'Anton', sans-serif; font-size: 1.8rem; color: var(--white); text-decoration: none; }
+  .footer-logo span { color: var(--fire); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--fire); }
+  .footer-copy { font-size: 0.75rem; color: #555; }
+
+  /* PAGE WRAPPER */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HOME — MENU PREVIEW */
+  .home-menu-preview { padding: 5rem 5%; background: var(--ash); }
+  .home-section-header { text-align: center; margin-bottom: 3rem; }
+  .home-section-header .section-tag { margin-bottom: 0.5rem; }
+  .home-menu-preview .menu-grid { max-width: 1100px; margin: 0 auto; }
+  .home-menu-preview .menu-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .home-menu-cta { text-align: center; margin-top: 2.5rem; }
+
+  /* HOME — REVIEWS */
+  .home-reviews { padding: 5rem 5%; }
+  .home-reviews .reviews-grid { max-width: 1100px; margin: 0 auto 2.5rem; }
+  .home-reviews .rating-summary { max-width: 1100px; margin: 0 auto 2.5rem; }
+  .review-stars-input { display: flex; gap: 6px; margin-bottom: 0.8rem; cursor: pointer; }
+  .review-stars-input span { font-size: 1.6rem; color: #555; transition: color 0.15s; line-height: 1; }
+  .review-stars-input span.active { color: var(--gold); }
+
+  /* HOME — CONTACT FORM */
+  .home-contact { padding: 5rem 5%; background: var(--ash); }
+  .home-contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.78rem; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.8px; }
+  .form-input, .form-select, .form-textarea {
+    background: var(--smoke); border: 1px solid #3a3a3a; border-radius: var(--radius);
+    color: var(--cream); padding: 0.75rem 1rem; font-family: 'Inter', sans-serif;
+    font-size: 0.9rem; transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none; border-color: var(--fire); box-shadow: 0 0 0 3px rgba(255,61,0,0.12);
+  }
+  .form-input.input-error { border-color: #ff3d3d; box-shadow: 0 0 0 3px rgba(255,61,61,0.15); }
+  .form-select { appearance: none; cursor: pointer; }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-submit { background: var(--fire); color: var(--white); border: none; cursor: pointer;
+    padding: 0.95rem 2rem; border-radius: var(--radius); font-weight: 700; font-size: 1rem;
+    font-family: 'Inter', sans-serif; transition: all 0.2s; display: inline-flex; align-items: center;
+    justify-content: center; gap: 0.5rem; align-self: flex-start; }
+  .form-submit:hover { background: var(--ember); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,61,0,0.35); }
+  .form-success { display: none; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 8px; padding: 1.2rem 1.5rem; color: #25D366; font-weight: 600; font-size: 0.95rem;
+    text-align: center; margin-top: 0.5rem; }
+  .review-submit-box { background: var(--ash); border: 1px solid #333; border-radius: 12px;
+    padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  .review-submit-box h3 { font-family: 'Anton', sans-serif; font-size: 1.6rem; color: var(--white);
+    text-transform: uppercase; margin-bottom: 0.4rem; }
+  .review-submit-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-submit { align-self: stretch; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-emoji { font-size: 40vw; right: -5%; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    nav { padding: 0 4%; }
+    .hero { padding: 90px 4% 50px; }
+    .menu-section { padding: 3rem 4%; }
+    .page-hero { padding: 100px 4% 40px; }
+    .rating-summary { gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { justify-content: center; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── FLOATING CALL BUTTON ── */
+  .float-call { position: fixed; right: 1.3rem; bottom: 1.5rem; z-index: 250; background: linear-gradient(135deg, var(--fire), var(--ember)); color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.3rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 8px 26px rgba(255,61,0,0.45); transition: all 0.25s; animation: pulseCall 2.4s infinite; }
+  .float-call:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 34px rgba(255,61,0,0.55); }
+  .float-call svg { flex-shrink: 0; animation: ringShake 2.4s infinite; }
+  @keyframes pulseCall { 0%,100% { box-shadow: 0 8px 26px rgba(255,61,0,0.45); } 50% { box-shadow: 0 8px 30px rgba(255,61,0,0.7); } }
+  @keyframes ringShake { 0%,90%,100% { transform: rotate(0); } 92% { transform: rotate(-15deg); } 94% { transform: rotate(15deg); } 96% { transform: rotate(-10deg); } 98% { transform: rotate(10deg); } }
+  .cart-bar.visible ~ .float-call, body.has-cart .float-call { bottom: 5.6rem; }
+  @media (max-width: 600px) { .float-call { right: 1rem; bottom: 1.2rem; padding: 0.75rem 1rem; font-size: 0.82rem; } .float-call .call-label { display: none; } body.has-cart .float-call { bottom: 5.2rem; } }
+
+  /* ── OPEN/CLOSED BADGE ── */
+  .delivery-time-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,193,7,0.12); border: 1px solid rgba(255,193,7,0.3); color: var(--gold); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.78rem; font-weight: 600; }
+  .hero-status-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+
+  /* ── DELIVERY AREAS ── */
+  .delivery-areas { padding: 5rem 5%; background: var(--smoke); }
+  .areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 0 auto; }
+  .area-card { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 1.3rem 1.5rem; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s; }
+  .area-card:hover { border-color: var(--fire); transform: translateY(-3px); }
+  .area-card .area-icon { font-size: 1.4rem; color: var(--fire); }
+  .area-card .area-name { font-weight: 600; color: var(--cream); font-size: 0.92rem; }
+
+  /* ── PAYMENT METHODS ── */
+  .payments-section { padding: 4rem 5%; }
+  .payments-inner { max-width: 1100px; margin: 0 auto; }
+  .payments-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; }
+  .payment-card { background: var(--ash); border: 1px solid #333; border-radius: 8px; padding: 1.4rem; text-align: center; transition: all 0.2s; }
+  .payment-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .payment-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .payment-name { font-weight: 600; color: var(--white); font-size: 0.88rem; }
+
+  /* ── TRUST BADGES ── */
+  .trust-section { padding: 3.5rem 5% 4.5rem; background: var(--ash); }
+  .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 0 auto; }
+  .trust-card { background: var(--smoke); border: 1px solid #333; border-radius: 8px; padding: 1.5rem; text-align: center; transition: all 0.2s; }
+  .trust-card:hover { border-color: var(--fire); transform: translateY(-3px); }
+  .trust-icon { font-size: 2.1rem; margin-bottom: 0.6rem; }
+  .trust-title { font-weight: 700; color: var(--white); font-size: 0.9rem; }
+
+  /* ── POPULAR ITEM BADGES ── */
+  .badge-bestseller { background: var(--gold); color: #000; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.4rem; vertical-align: middle; white-space: nowrap; }
+  .badge-mostordered { background: #8e44ad; color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.4rem; vertical-align: middle; white-space: nowrap; }
+  .badge-chefspecial { background: #2c7a4b; color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.4rem; vertical-align: middle; white-space: nowrap; }
+  .badge-hotdeal { background: var(--fire); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 50px; margin-left: 0.4rem; vertical-align: middle; white-space: nowrap; }
+
+  /* ── SOCIAL ICONS (footer/contact) ── */
+  .footer-social { display: flex; gap: 0.8rem; }
+  .social-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--ash); border: 1px solid #333; color: var(--cream); display: flex; align-items: center; justify-content: center; transition: all 0.25s; }
+  .social-icon:hover { background: var(--fire); border-color: var(--fire); color: var(--white); transform: translateY(-3px); }
+  .contact-social { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
+
+  /* ── DEALS PAGE ── */
+  .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.6rem; }
+  .deal-card { background: var(--ash); border: 1px solid #333; border-radius: 10px; overflow: hidden; transition: all 0.25s; position: relative; }
+  .deal-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 14px 36px rgba(255,193,7,0.12); }
+  .deal-card-img { height: 130px; background: linear-gradient(135deg, #3a1a00, #1a0a00); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .deal-card-body { padding: 1.3rem; }
+  .deal-card-name { font-family: 'Anton', sans-serif; font-size: 1.2rem; color: var(--white); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .deal-card-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; min-height: 2.6em; }
+  .deal-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+  .deal-card-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); }
+  .deal-order-btn { background: var(--fire); color: var(--white); border: none; cursor: pointer; padding: 0.6rem 1.1rem; border-radius: var(--radius); font-weight: 700; font-size: 0.82rem; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .deal-order-btn:hover { background: var(--ember); transform: translateY(-2px); }
+  .deals-cta { text-align: center; margin-top: 3rem; }
+
+  /* ── REVIEWS PAGE ── */
+  .reviews-page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .rating-summary-page { max-width: 1100px; margin: 0 auto 2.5rem; }
+
+  /* ── MOBILE: HORIZONTAL SCROLL TABS ── */
+  @media (max-width: 768px) {
+    .menu-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; padding-bottom: 0.4rem; scrollbar-width: none; }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex-shrink: 0; }
+    .cart-modal { max-height: 94vh; }
+    .form-row { grid-template-columns: 1fr; }
+    .float-call .call-label { display: inline; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home')">MR <span>ZEZO</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+    <li><a href="#" onclick="showPage('deals')" id="nav-deals">Deals</a></li>
+    <li><a href="#" onclick="showPage('reviews')" id="nav-reviews">Reviews</a></li>
+    <li><a href="#" onclick="showPage('info')" id="nav-info">Info</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('menu')">Order Now</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');closeMob()" id="mob-home" class="active">🏠 Home</a>
+  <a href="#" onclick="showPage('menu');closeMob()" id="mob-menu">🍕 Menu</a>
+  <a href="#" onclick="showPage('deals');closeMob()" id="mob-deals">🎁 Deals</a>
+  <a href="#" onclick="showPage('reviews');closeMob()" id="mob-reviews">⭐ Reviews</a>
+  <a href="#" onclick="showPage('info');closeMob()" id="mob-info">ℹ️ Info</a>
+  <a href="#" onclick="showPage('about');closeMob()" id="mob-about">⭐ About</a>
+  <a href="#" onclick="showPage('contact');closeMob()" id="mob-contact">📞 Contact</a>
+  <a href="#" onclick="showPage('menu');closeMob()" class="mob-cta">Order Now</a>
+</div>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-emoji">🍕</div>
+    <div class="hero-content">
+      <div class="hero-badge">⭐ 4.6 · 9 Reviews · Multan</div>
+      <span class="delivery-time-badge">🚚 Delivery in 30–45 minutes</span>
+      <h1>MR<br><span class="red">ZEZO</span></h1>
+      <p class="hero-tagline">Pizza &amp; Burgers fired with flavor — straight from the heart of Multan.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" onclick="showPage('menu')">🍕 Browse Menu</a>
+        <a href="tel:+923151031046" class="btn-outline">📞 Call Us</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">9</div><div class="stat-label">Reviews</div></div>
+        <div><div class="stat-num">4.6★</div><div class="stat-label">Rating</div></div>
+        <div><div class="stat-num">4PM</div><div class="stat-label">Opens Daily</div></div>
+        <div><div class="stat-num">Rs200</div><div class="stat-label">Delivery</div></div>
+      </div>
+    </div>
+  </section>
+  <!-- Quick cards -->
+  <div style="padding: 4rem 5%; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.2rem; max-width:1100px; margin:0 auto;">
+    <div class="info-card" onclick="showPage('menu')" style="cursor:pointer; text-align:center;">
+      <div class="info-icon">🍕</div>
+      <div class="info-title">Our Menu</div>
+      <div class="info-text">Pizzas, burgers, pasta &amp; more. Order via WhatsApp.</div>
+    </div>
+    <div class="info-card" onclick="showPage('info')" style="cursor:pointer; text-align:center;">
+      <div class="info-icon">🕐</div>
+      <div class="info-title">Hours &amp; Info</div>
+      <div class="info-text">Opens at 4PM daily. Dine-in, takeout &amp; delivery.</div>
+    </div>
+    <div class="info-card" onclick="showPage('about')" style="cursor:pointer; text-align:center;">
+      <div class="info-icon">⭐</div>
+      <div class="info-title">About Us</div>
+      <div class="info-text">Our story and what customers are saying.</div>
+    </div>
+    <div class="info-card" onclick="showPage('contact')" style="cursor:pointer; text-align:center;">
+      <div class="info-icon">📍</div>
+      <div class="info-title">Find Us</div>
+      <div class="info-text">New Shah Shams Colony, Multan. Get directions.</div>
+    </div>
+  </div>
+
+  <!-- ── HOME: DELIVERY AREAS ── -->
+  <section class="delivery-areas">
+    <div class="home-section-header">
+      <span class="section-tag">Where We Reach</span>
+      <h2 class="section-title">We Deliver <span style="color:var(--fire);">In</span></h2>
+      <p style="color:#aaa; margin-top:0.8rem; font-size:0.95rem;">🚚 Estimated delivery: 30–45 minutes</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card"><span class="area-icon">📍</span><span class="area-name">New Shah Shams Colony</span></div>
+      <div class="area-card"><span class="area-icon">📍</span><span class="area-name">Cantt</span></div>
+      <div class="area-card"><span class="area-icon">📍</span><span class="area-name">Gulgasht</span></div>
+      <div class="area-card"><span class="area-icon">📍</span><span class="area-name">Bosan Road</span></div>
+      <div class="area-card"><span class="area-icon">📍</span><span class="area-name">Chowk Kumharanwala</span></div>
+      <div class="area-card"><span class="area-icon">📍</span><span class="area-name">Mumtazabad</span></div>
+    </div>
+  </section>
+
+  <!-- ── HOME: TRUST BADGES ── -->
+  <section class="trust-section">
+    <div class="trust-grid">
+      <div class="trust-card"><div class="trust-icon">🌿</div><div class="trust-title">Freshly Made Daily</div></div>
+      <div class="trust-card"><div class="trust-icon">⚡</div><div class="trust-title">Fast Delivery</div></div>
+      <div class="trust-card"><div class="trust-icon">☪️</div><div class="trust-title">100% Halal</div></div>
+      <div class="trust-card"><div class="trust-icon">🏆</div><div class="trust-title">Premium Ingredients</div></div>
+    </div>
+  </section>
+  <section class="home-menu-preview">
+    <div class="home-section-header">
+      <span class="section-tag">Order Online</span>
+      <h2 class="section-title">Our <span style="color:var(--fire);">Menu</span></h2>
+      <p style="color:#aaa; margin-top:0.8rem; font-size:0.95rem; max-width:480px; margin-left:auto; margin-right:auto;">Fresh-made pizzas, burgers, pasta &amp; more — order straight to WhatsApp.</p>
+    </div>
+    <div class="menu-tabs" style="max-width:1100px; margin:0 auto 2rem;">
+      <button class="tab-btn active" data-hcat="all"           onclick="switchHomeTab(this)">⭐ Fan Picks</button>
+      <button class="tab-btn"        data-hcat="sig-pizza"     onclick="switchHomeTab(this)">🍕 Signature Pizza</button>
+      <button class="tab-btn"        data-hcat="classic-pizza" onclick="switchHomeTab(this)">🍕 Classic Pizza</button>
+      <button class="tab-btn"        data-hcat="beef-burger"   onclick="switchHomeTab(this)">🍔 Beef Burgers</button>
+      <button class="tab-btn"        data-hcat="fried-burger"  onclick="switchHomeTab(this)">🍗 Fried Burgers</button>
+      <button class="tab-btn"        data-hcat="pasta"         onclick="switchHomeTab(this)">🍝 Pasta</button>
+      <button class="tab-btn"        data-hcat="fries"         onclick="switchHomeTab(this)">🍟 Fries</button>
+      <button class="tab-btn"        data-hcat="wings"         onclick="switchHomeTab(this)">🍗 Wings</button>
+      <button class="tab-btn"        data-hcat="deals"         onclick="switchHomeTab(this)">🎁 Deals</button>
+      <button class="tab-btn"        data-hcat="drinks"        onclick="switchHomeTab(this)">🥤 Drinks</button>
+    </div>
+    <div class="menu-grid" style="max-width:1100px; margin:0 auto;" id="homeMenuGrid"></div>
+    <div class="home-menu-cta">
+      <a href="#" class="btn-primary" onclick="showPage('menu')">🍽️ See Full Menu</a>
+    </div>
+  </section>
+
+  <!-- ── HOME: PAYMENT METHODS ── -->
+  <section class="payments-section">
+    <div class="payments-inner">
+      <div class="home-section-header">
+        <span class="section-tag">Pay Your Way</span>
+        <h2 class="section-title">Accepted <span style="color:var(--fire);">Payments</span></h2>
+      </div>
+      <div class="payments-grid">
+        <div class="payment-card"><div class="payment-icon">💵</div><div class="payment-name">Cash on Delivery</div></div>
+        <div class="payment-card"><div class="payment-icon">📱</div><div class="payment-name">JazzCash</div></div>
+        <div class="payment-card"><div class="payment-icon">📲</div><div class="payment-name">Easypaisa</div></div>
+        <div class="payment-card"><div class="payment-icon">🏦</div><div class="payment-name">Bank Transfer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOME: REVIEWS ── -->
+  <section class="home-reviews">
+    <div class="home-section-header">
+      <span class="section-tag">Customer Love</span>
+      <h2 class="section-title">What People <span style="color:var(--fire);">Say</span></h2>
+    </div>
+    <div class="rating-summary" style="max-width:1100px; margin:0 auto 2.5rem;">
+      <div>
+        <div class="rating-big">4.6</div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">9 Customer Reviews</div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:0.9rem; color:#aaa; line-height:1.8;">
+          Customers rave about the Special Pizza and Jalapeño Burger. Top picks: Loaded Fries, Pasta &amp; Wings.
+        </div>
+        <a href="#" class="btn-outline" onclick="showPage('reviews')" style="margin-top:1rem; font-size:0.82rem; padding:0.6rem 1.2rem;">⭐ See All Reviews</a>
+      </div>
+    </div>
+    <div class="reviews-grid" style="max-width:1100px; margin:0 auto 3rem;">
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">M</div>
+          <div><div class="reviewer-name">Muhammad Fayaz</div><div class="reviewer-meta">3 months ago</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Best food, VIP taste — amazing! Everything is 100% good. Very happy with the quality and flavor overall."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">T</div>
+          <div><div class="reviewer-name">Muhammad Taimoor</div><div class="reviewer-meta">1 year ago</div></div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Much better than competitors. Malai boti pizza and jalapeño zinger were the highlights — great taste overall."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">A</div>
+          <div><div class="reviewer-name">Ahmed K.</div><div class="reviewer-meta">Regular Customer</div></div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"The Special Pizza is something else. Loaded fries are crispy and well-seasoned. Will definitely order again!"</div>
+      </div>
+    </div>
+
+    <!-- Leave a review box -->
+    <div class="review-submit-box" style="max-width:1100px; margin:0 auto;">
+      <h3>Drop Your <span style="color:var(--fire);">Review</span></h3>
+      <p>Tried something delicious? Let the world know!</p>
+      <div class="review-stars-input" id="reviewStarsInput" data-rating="0">
+        <span data-star="1">★</span><span data-star="2">★</span><span data-star="3">★</span><span data-star="4">★</span><span data-star="5">★</span>
+      </div>
+      <div class="contact-form" id="reviewForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" id="rName" placeholder="e.g. Ahmad Ali" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Item You Tried</label>
+            <select class="form-select" id="rItem">
+              <option value="">Select a dish…</option>
+              <option>Zezo Special Pizza</option><option>Malai Boti Pizza</option><option>Peri Peri Pizza</option>
+              <option>Bonefire Pizza</option><option>Supreme Pizza</option><option>Bonefire Extreme</option>
+              <option>Tikka Pizza</option><option>Fajita Pizza</option><option>Veggie Lover</option>
+              <option>Classy Beef Burger</option><option>Jalapeño Spark Burger</option><option>Beef Heaven</option>
+              <option>Zingo</option><option>Special Zingo</option><option>Jalapeño Burger</option>
+              <option>Cheese Lover Grilled</option><option>Classic Doner</option><option>Signature Doner</option>
+              <option>Crunchy Wrap</option><option>Animal Wrap</option><option>Spin Roll</option>
+              <option>Flaming Pasta</option><option>Special Pasta</option><option>Creamy Crunchy Pasta</option>
+              <option>Loaded Fries</option><option>Animal Fries</option><option>Masala Fries</option>
+              <option>Flaming Wings</option><option>BBQ Wings</option><option>Grilled Wings</option>
+              <option>Nuggets</option><option>Jalapeño Bites</option>
+              <option>Deal No. 1</option><option>Deal No. 2</option><option>Deal No. 3</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Review</label>
+          <textarea class="form-textarea" id="rText" placeholder="Tell us what you loved (or didn't)…"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitReview()">⭐ Submit Review</button>
+        <div class="form-success" id="reviewSuccess">🎉 Thank you for your review! We appreciate the love.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOME: CONTACT FORM ── -->
+  <section class="home-contact">
+    <div class="home-contact-inner">
+      <div class="home-section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Send Us a <span style="color:var(--fire);">Message</span></h2>
+        <p style="color:#aaa; margin-top:0.8rem; font-size:0.95rem;">Questions, reservations, catering enquiries — we read every message.</p>
+      </div>
+      <div class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" id="cName" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" type="tel" id="cPhone" placeholder="+92 3XX XXXXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="cSubject">
+            <option value="">Choose a topic…</option>
+            <option>General Enquiry</option>
+            <option>Reservation / Table Booking</option>
+            <option>Catering / Bulk Order</option>
+            <option>Feedback / Complaint</option>
+            <option>Delivery Issue</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="cMessage" placeholder="Tell us how we can help…"></textarea>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+          <button class="form-submit" onclick="submitContactForm()">📨 Send Message</button>
+          <a class="wa-big-btn" href="https://wa.me/923151031046?text=Hello%20MR%20ZEZO!%20I%20have%20a%20question." target="_blank" style="flex:none; padding:0.95rem 1.5rem; font-size:0.9rem; border-radius:var(--radius); margin-top:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Instead
+          </a>
+        </div>
+        <div class="form-success" id="contactSuccess">✅ Message received! We'll get back to you shortly on WhatsApp or phone.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/mrzezopizzaburger/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.256 1.216.6 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 7.75a3.25 3.25 0 0 1 0 6.5zm5.25-8.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/MrZezoPizza/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@mrzezopizza?_r=1&_t=ZS-97dTi3uMVJ1" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-1-.97-1.56-2.3-1.56-3.7h-3.13v13.44a2.65 2.65 0 1 1-1.86-2.53V9.84a5.78 5.78 0 1 0 5 5.73V9.7a8.93 8.93 0 0 0 5.2 1.67V8.25a5.74 5.74 0 0 1-3.65-2.43z"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- ═══ MENU PAGE ═══ -->
+<div class="page" id="page-menu">
+  <div class="page-hero">
+    <span class="section-tag">Order Online</span>
+    <h1>Our <span>Menu</span></h1>
+    <p>Pick your favorites — checkout goes straight to WhatsApp. Delivery charge: Rs 200.<br><small style="color:#666;">* 5% service charge applies on dine-in orders. Beef patty add-on: Rs 200. Add-ons: Chicken Rs 199 · Dip Sauce Rs 80 · Cheese Rs 299.</small></p>
+  </div>
+  <section class="menu-section">
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-cat="all">All</button>
+      <button class="tab-btn" data-cat="sig-pizza">🍕 Signature Pizza</button>
+      <button class="tab-btn" data-cat="deep-dish">🍕 Deep Dish</button>
+      <button class="tab-btn" data-cat="extreme">🔥 Extreme Crust</button>
+      <button class="tab-btn" data-cat="stuff">🧀 Stuff Crust</button>
+      <button class="tab-btn" data-cat="classic-pizza">🍕 Classic Pizza</button>
+      <button class="tab-btn" data-cat="beef-burger">🍔 Beef Burgers</button>
+      <button class="tab-btn" data-cat="fried-burger">🍗 Fried Burgers</button>
+      <button class="tab-btn" data-cat="grilled-burger">🥩 Grilled Burgers</button>
+      <button class="tab-btn" data-cat="doner">🌯 Doner</button>
+      <button class="tab-btn" data-cat="wraps">🌯 Wraps</button>
+      <button class="tab-btn" data-cat="pasta">🍝 Pasta</button>
+      <button class="tab-btn" data-cat="appetizer">🍗 Appetizer</button>
+      <button class="tab-btn" data-cat="fries">🍟 Fries</button>
+      <button class="tab-btn" data-cat="wings">🍗 Wings</button>
+      <button class="tab-btn" data-cat="deals">🎁 Deals</button>
+      <button class="tab-btn" data-cat="drinks">🥤 Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/mrzezopizzaburger/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.256 1.216.6 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 7.75a3.25 3.25 0 0 1 0 6.5zm5.25-8.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/MrZezoPizza/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@mrzezopizza?_r=1&_t=ZS-97dTi3uMVJ1" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-1-.97-1.56-2.3-1.56-3.7h-3.13v13.44a2.65 2.65 0 1 1-1.86-2.53V9.84a5.78 5.78 0 1 0 5 5.73V9.7a8.93 8.93 0 0 0 5.2 1.67V8.25a5.74 5.74 0 0 1-3.65-2.43z"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- ═══ DEALS PAGE ═══ -->
+<div class="page" id="page-deals">
+  <div class="page-hero">
+    <span class="section-tag">Combo Offers</span>
+    <h1>Hot <span>Deals</span></h1>
+    <p>Bundle up and save — combo deals, family packs &amp; special discounts made for sharing.</p>
+    <span class="delivery-time-badge">🚚 Delivery in 30–45 minutes</span>
+  </div>
+  <section class="menu-section">
+    <div class="deals-grid" id="dealsGrid"></div>
+    <div class="deals-cta">
+      <a href="#" class="btn-primary" onclick="showPage('menu')">🍽️ View Full Menu</a>
+    </div>
+  </section>
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- ═══ REVIEWS PAGE ═══ -->
+<div class="page" id="page-reviews">
+  <div class="page-hero">
+    <span class="section-tag">Customer Love</span>
+    <h1>Customer <span>Reviews</span></h1>
+    <p>9 genuine customer reviews from people who've tasted what MR ZEZO is all about.</p>
+  </div>
+  <section class="menu-section">
+    <div class="rating-summary rating-summary-page">
+      <div>
+        <div class="rating-big">4.6</div>
+        <div class="stars">★★★★☆</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">9 Customer Reviews</div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:0.9rem; color:#aaa; line-height:1.8;">
+          Customers consistently praise the Special Pizza, Jalapeño Burger, Loaded Fries, Pasta &amp; Wings. A mix of 5★, 4★ and 3★ feedback from real regulars.
+        </div>
+      </div>
+    </div>
+    <div class="reviews-page-grid">
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">M</div>
+          <div><div class="reviewer-name">Muhammad Fayaz</div><div class="reviewer-meta">3 months ago</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Best food, VIP taste — amazing! Everything is 100% good. Very happy with the quality and flavor overall."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">T</div>
+          <div><div class="reviewer-name">Muhammad Taimoor</div><div class="reviewer-meta">1 year ago</div></div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Much better than competitors. Malai boti pizza and jalapeño zinger were the highlights — great taste overall."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">A</div>
+          <div><div class="reviewer-name">Ahmed K.</div><div class="reviewer-meta">2 weeks ago</div></div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"The Special Pizza is something else. Loaded fries are crispy and well-seasoned. Will definitely order again!"</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">S</div>
+          <div><div class="reviewer-name">Sana Riaz</div><div class="reviewer-meta">5 months ago</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Ordered the Jalapeño Burger and Loaded Fries for the family — everything arrived hot and fresh. Easily our new favorite spot."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">H</div>
+          <div><div class="reviewer-name">Hassan Raza</div><div class="reviewer-meta">1 month ago</div></div>
+        </div>
+        <div class="review-stars">★★★☆☆</div>
+        <div class="review-text">"Pasta was tasty but took a little longer than expected on a Friday night. Still good value for the price."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">Z</div>
+          <div><div class="reviewer-name">Zainab Malik</div><div class="reviewer-meta">2 months ago</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The wings are insanely good — perfectly spiced and crispy. Whole order went straight to WhatsApp, super easy checkout."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">U</div>
+          <div><div class="reviewer-name">Usman Tariq</div><div class="reviewer-meta">6 months ago</div></div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Solid pizza, generous toppings. Delivery was right on the estimated time. Will be ordering the deals next time."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">F</div>
+          <div><div class="reviewer-name">Fatima Noor</div><div class="reviewer-meta">3 weeks ago</div></div>
+        </div>
+        <div class="review-stars">★★★☆☆</div>
+        <div class="review-text">"Decent burger, but I wish the spice level was a bit stronger. Still enjoyed the loaded fries on the side."</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">B</div>
+          <div><div class="reviewer-name">Bilal Ahmed</div><div class="reviewer-meta">4 months ago</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Honestly the best Special Pizza in the area. Hot, fresh, and the portion size is generous. Highly recommend!"</div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- ═══ INFO PAGE ═══ -->
+<div class="page" id="page-info">
+  <div class="page-hero">
+    <span class="section-tag">Good to Know</span>
+    <h1>Restaurant <span>Info</span></h1>
+    <p>Everything you need to know before visiting or ordering.</p>
+    <span class="delivery-time-badge">🚚 Delivery in 30–45 minutes</span>
+  </div>
+  <div style="padding: 4rem 5%; max-width: 1100px; margin: 0 auto;">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🏠</div>
+        <div class="info-title">Dine-In</div>
+        <div class="info-text">Walk in and enjoy hot food fresh from the kitchen. Family seating available indoors.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🛍️</div>
+        <div class="info-title">Takeout</div>
+        <div class="info-text">Call ahead or order here and pick up fresh. Usually ready in 15–25 minutes.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🚚</div>
+        <div class="info-title">Delivery</div>
+        <div class="info-text">No-contact delivery available. Rs 200 delivery charge. Order via WhatsApp for fastest service.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💰</div>
+        <div class="info-title">Price Range</div>
+        <div class="info-text">Rs 1,000 – 2,000 per person on average. Delivery charge: Rs 200.</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; flex-wrap:wrap;">
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <div class="info-title" style="margin-bottom:1rem;">Opening Hours</div>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>4:00 PM – Late</td></tr>
+          <tr><td>Tuesday</td><td>4:00 PM – Late</td></tr>
+          <tr><td>Wednesday</td><td>4:00 PM – Late</td></tr>
+          <tr><td>Thursday</td><td>4:00 PM – Late</td></tr>
+          <tr><td>Friday</td><td>4:00 PM – Late</td></tr>
+          <tr><td>Saturday</td><td>4:00 PM – Late</td></tr>
+          <tr><td>Sunday <span class="open-tag">Open</span></td><td>4:00 PM – Late</td></tr>
+        </table>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📋</div>
+        <div class="info-title" style="margin-bottom:1rem;">Facilities</div>
+        <div style="display:flex; flex-direction:column; gap:0.7rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; color:#bbb;">✅ Indoor seating</div>
+          <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; color:#bbb;">✅ Family-friendly</div>
+          <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; color:#bbb;">✅ Takeout available</div>
+          <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; color:#bbb;">✅ No-contact delivery</div>
+          <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; color:#bbb;">✅ WhatsApp ordering</div>
+          <div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; color:#bbb;">❌ Reservations not required</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/mrzezopizzaburger/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.256 1.216.6 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 7.75a3.25 3.25 0 0 1 0 6.5zm5.25-8.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/MrZezoPizza/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@mrzezopizza?_r=1&_t=ZS-97dTi3uMVJ1" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-1-.97-1.56-2.3-1.56-3.7h-3.13v13.44a2.65 2.65 0 1 1-1.86-2.53V9.84a5.78 5.78 0 1 0 5 5.73V9.7a8.93 8.93 0 0 0 5.2 1.67V8.25a5.74 5.74 0 0 1-3.65-2.43z"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <span class="section-tag">Our Story</span>
+    <h1>About <span>MR ZEZO</span></h1>
+    <p>A Multan original — where bold flavor meets honest cooking.</p>
+  </div>
+  <div style="padding: 4rem 5%; max-width: 1100px; margin: 0 auto;">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Born in Multan,<br>Built on Flavor</h2>
+        <p>MR ZEZO Pizza &amp; Burgers started with a simple belief: great food doesn't need to be complicated. Located in the heart of New Shah Shams Colony, we've been serving Multan's hungry residents with hand-crafted pizzas, loaded burgers, and flaming pastas every evening.</p>
+        <p>Our kitchen opens at 4PM and runs until the city sleeps. Every item on our menu is made fresh to order — no shortcuts, no compromises. From the signature Special Pizza to our fire-hot Jalapeño Burger, every bite is designed to hit different.</p>
+        <p>With a growing list of 5-star reviews and a loyal neighborhood following, we're proud to be one of Multan's go-to spots for late-night comfort food.</p>
+        <a href="#" class="btn-primary" onclick="showPage('menu')" style="margin-top:1rem;">🍕 See Our Menu</a>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-num">9</div><div class="about-stat-label">Customer Reviews</div></div>
+        <div class="about-stat"><div class="about-stat-num">4.6★</div><div class="about-stat-label">Avg Rating</div></div>
+        <div class="about-stat"><div class="about-stat-num">60+</div><div class="about-stat-label">Menu Items</div></div>
+        <div class="about-stat"><div class="about-stat-num">4PM</div><div class="about-stat-label">Opens Daily</div></div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:3rem;">
+      <span class="section-tag">What We Stand For</span>
+      <h2 class="section-title" style="margin-bottom:2rem;">Our Values</h2>
+      <div class="values-grid">
+        <div class="value-card"><div class="value-icon">🔥</div><div class="value-title">Made Fresh</div><div class="value-text">Every order is prepared fresh. No pre-made, no microwave shortcuts.</div></div>
+        <div class="value-card"><div class="value-icon">💯</div><div class="value-title">Honest Portions</div><div class="value-text">What you see on the menu is what you get — generous, real portions.</div></div>
+        <div class="value-card"><div class="value-icon">🚀</div><div class="value-title">Fast Service</div><div class="value-text">Order via WhatsApp and your food is ready before you can blink.</div></div>
+        <div class="value-card"><div class="value-icon">🏡</div><div class="value-title">Community First</div><div class="value-text">We're a neighborhood restaurant — we know our regulars by name.</div></div>
+      </div>
+    </div>
+
+    <div>
+      <span class="section-tag">Customer Reviews</span>
+      <h2 class="section-title" style="margin-bottom:2rem;">What People Say</h2>
+      <div class="rating-summary">
+        <div>
+          <div class="rating-big">4.6</div>
+          <div class="stars">★★★★★</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">9 Customer Reviews</div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:0.9rem; color:#aaa; line-height:1.8;">
+            Customers love the Special Pizza and the Jalapeño Burger. Most popular: Loaded Fries, Pasta &amp; Wings.
+          </div>
+          <a href="#" class="btn-outline" onclick="showPage('reviews')" style="margin-top:1rem; font-size:0.82rem; padding:0.6rem 1.2rem;">⭐ See All Reviews</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/mrzezopizzaburger/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.256 1.216.6 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 7.75a3.25 3.25 0 0 1 0 6.5zm5.25-8.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/MrZezoPizza/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@mrzezopizza?_r=1&_t=ZS-97dTi3uMVJ1" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-1-.97-1.56-2.3-1.56-3.7h-3.13v13.44a2.65 2.65 0 1 1-1.86-2.53V9.84a5.78 5.78 0 1 0 5 5.73V9.7a8.93 8.93 0 0 0 5.2 1.67V8.25a5.74 5.74 0 0 1-3.65-2.43z"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- ═══ CONTACT PAGE ═══ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <span class="section-tag">Get In Touch</span>
+    <h1>Contact <span>Us</span></h1>
+    <p>Reach out via WhatsApp, call us directly, or come visit in person.</p>
+    <span class="delivery-time-badge">🚚 Delivery in 30–45 minutes</span>
+  </div>
+  <div style="padding: 4rem 5%; max-width: 1100px; margin: 0 auto;">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-list">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">16/A, Commercial Plaza, near Nadra,<br>New Shah Shams Colony, Multan, Pakistan</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value"><a href="tel:+923151031046">+92 315 1031046</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Opening Hours</div>
+              <div class="contact-value">Daily · Opens 4:00 PM until late</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💰</div>
+            <div>
+              <div class="contact-label">Price Range</div>
+              <div class="contact-value">Rs 1,000 – 2,000 per person</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🚚</div>
+            <div>
+              <div class="contact-label">Delivery Charge</div>
+              <div class="contact-value">Rs 200 flat</div>
+            </div>
+          </div>
+        </div>
+        <a class="wa-big-btn" href="https://wa.me/923151031046?text=Hello%20MR%20ZEZO!%20I%20have%20a%20question." target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn-outline" href="tel:+923151031046" style="display:flex; justify-content:center; margin-top:0.8rem;">📞 Call +92 315 1031046</a>
+        <div class="contact-social">
+          <a href="https://www.instagram.com/mrzezopizzaburger/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.256 1.216.6 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 7.75a3.25 3.25 0 0 1 0 6.5zm5.25-8.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/MrZezoPizza/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@mrzezopizza?_r=1&_t=ZS-97dTi3uMVJ1" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-1-.97-1.56-2.3-1.56-3.7h-3.13v13.44a2.65 2.65 0 1 1-1.86-2.53V9.84a5.78 5.78 0 1 0 5 5.73V9.7a8.93 8.93 0 0 0 5.2 1.67V8.25a5.74 5.74 0 0 1-3.65-2.43z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps?q=16/A+Commercial+Plaza+near+Nadra+New+Shah+Shams+Colony+Multan+Pakistan&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="MR ZEZO map"></iframe>
+        </div>
+        <a href="https://maps.google.com/?q=16/A+Commercial+Plaza+near+Nadra+New+Shah+Shams+Colony+Multan+Pakistan" target="_blank" class="btn-primary" style="display:flex; justify-content:center; margin-top:1rem;">🗺️ Get Directions</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a class="footer-logo" href="#" onclick="showPage('home')">MR <span>ZEZO</span></a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('menu')">Menu</a>
+      <a href="#" onclick="showPage('deals')">Deals</a>
+      <a href="#" onclick="showPage('reviews')">Reviews</a>
+      <a href="#" onclick="showPage('info')">Info</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/mrzezopizzaburger/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.256 1.216.6 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 7.75a3.25 3.25 0 0 1 0 6.5zm5.25-8.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/MrZezoPizza/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@mrzezopizza?_r=1&_t=ZS-97dTi3uMVJ1" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-1-.97-1.56-2.3-1.56-3.7h-3.13v13.44a2.65 2.65 0 1 1-1.86-2.53V9.84a5.78 5.78 0 1 0 5 5.73V9.7a8.93 8.93 0 0 0 5.2 1.67V8.25a5.74 5.74 0 0 1-3.65-2.43z"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy">© 2025 MR ZEZO Pizza &amp; Burgers · Multan, Pakistan</div>
+  </footer>
+</div>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:+923151031046" class="float-call" aria-label="Call MR ZEZO now">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4.5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+  <span class="call-label">Call Now</span>
+</a>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-info"><span class="count" id="cartCount">0</span> items in cart</div>
+  <button class="view-cart-btn" id="viewCartBtn">View Cart 🛒</button>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="cart-modal">
+    <div class="cart-modal-header">
+      <h3>🛒 Your Order</h3>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+    <div class="cart-scroll">
+      <div class="cart-items" id="cartItems"></div>
+      <div style="padding: 0 1.5rem;">
+        <div class="delivery-time-badge" style="margin-bottom:1rem;">🚚 Delivery in 30–45 minutes</div>
+        <div class="contact-form" style="gap:0.9rem; margin-bottom:0.5rem;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input class="form-input" type="text" id="chkName" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input class="form-input" type="tel" id="chkPhone" placeholder="+92 3XX XXXXXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Address *</label>
+            <input class="form-input" type="text" id="chkAddress" placeholder="House #, Street, Area" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Landmark (optional)</label>
+            <input class="form-input" type="text" id="chkLandmark" placeholder="Near..." />
+          </div>
+        </div>
+      </div>
+      <div style="padding: 0 1.5rem 1rem;">
+        <div class="cart-note-label">Order notes (optional)</div>
+        <textarea class="cart-note" id="cartNote" rows="2" placeholder="No onions, extra spicy, etc..." style="margin-bottom:0;"></textarea>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-row"><span class="cart-row-label">Subtotal</span><span class="cart-row-val" id="cartSubtotal">Rs 0</span></div>
+      <div class="cart-row"><span class="cart-row-label">🚚 Delivery</span><span class="cart-row-val">Rs 200</span></div>
+      <hr class="cart-divider">
+      <div class="cart-total">
+        <span class="cart-total-label">Grand Total</span>
+        <span class="cart-total-price" id="cartTotal">Rs 0</span>
+      </div>
+      <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+const MENU = [
+  // ── SIGNATURE PIZZAS (Medium 9" Rs1099 / Large 12" Rs1499)
+  { id:1,  name:"Zezo Special",      cat:"sig-pizza",    emoji:"🍕", desc:"Our house signature — loaded with premium toppings & secret sauce.", price:1099, priceLabel:"from Rs 1,099", badge:"bestseller" },
+  { id:2,  name:"Labistro",          cat:"sig-pizza",    emoji:"🍕", desc:"Bold Italian-inspired toppings on our signature base.", price:1099, priceLabel:"from Rs 1,099" },
+  { id:3,  name:"Peri Peri",         cat:"sig-pizza",    emoji:"🌶️", desc:"Fiery peri peri sauce with chicken & fresh veggies.", price:1099, priceLabel:"from Rs 1,099", badge:"hot" },
+  { id:4,  name:"Behari Kabab",      cat:"sig-pizza",    emoji:"🍕", desc:"Tender behari kabab pieces on a spiced tomato base.", price:1099, priceLabel:"from Rs 1,099" },
+  { id:5,  name:"Bonefire",          cat:"sig-pizza",    emoji:"🔥", desc:"Smoky grilled chicken with caramelized onions & peppers.", price:1099, priceLabel:"from Rs 1,099" },
+  { id:6,  name:"Shahi",             cat:"sig-pizza",    emoji:"🍕", desc:"Rich royal toppings — a truly indulgent pizza experience.", price:1099, priceLabel:"from Rs 1,099" },
+  { id:7,  name:"Supreme",           cat:"sig-pizza",    emoji:"🍕", desc:"Everything on it — the ultimate fully-loaded pizza.", price:1099, priceLabel:"from Rs 1,099" },
+  { id:8,  name:"Malai Boti",        cat:"sig-pizza",    emoji:"🍕", desc:"Creamy malai boti chunks on a white sauce base.", price:1099, priceLabel:"from Rs 1,099", badge:"new" },
+  // ── DEEP DISH (Rs 850/slice)
+  { id:9,  name:"Labistro Slice",    cat:"deep-dish",    emoji:"🍕", desc:"Deep dish slice — thick crust, rich sauce & melted cheese.", price:850, priceLabel:"Rs 850 / slice" },
+  { id:10, name:"Malai Boti Slice",  cat:"deep-dish",    emoji:"🍕", desc:"Deep dish slice loaded with creamy malai boti.", price:850, priceLabel:"Rs 850 / slice" },
+  { id:11, name:"Peri Peri Slice",   cat:"deep-dish",    emoji:"🌶️", desc:"Deep dish slice with spicy peri peri chicken.", price:850, priceLabel:"Rs 850 / slice" },
+  // ── EXTREME CRUST (Medium 9" Rs1599 / Large 12" Rs2199)
+  { id:12, name:"Bonefire Extreme",  cat:"extreme",      emoji:"🔥", desc:"Extreme stuffed crust loaded with smoky bonefire chicken.", price:1599, priceLabel:"from Rs 1,599", badge:"hot" },
+  { id:13, name:"Mughlai Extreme",   cat:"extreme",      emoji:"🍕", desc:"Rich Mughlai-style toppings on a crispy extreme crust.", price:1599, priceLabel:"from Rs 1,599" },
+  // ── STUFF CRUST (Large 12" Rs1650)
+  { id:14, name:"Makhni Kabab",      cat:"stuff",        emoji:"🍕", desc:"Stuffed crust pizza filled with makhni kabab & mozzarella.", price:1650, priceLabel:"Rs 1,650" },
+  { id:15, name:"Seekh Kabab",       cat:"stuff",        emoji:"🍕", desc:"Juicy seekh kabab on a stuffed cheese crust.", price:1650, priceLabel:"Rs 1,650" },
+  { id:16, name:"Crown Crust",       cat:"stuff",        emoji:"👑", desc:"Crown-style filled crust with premium toppings.", price:1650, priceLabel:"Rs 1,650", badge:"new" },
+  // ── CLASSIC PIZZAS (Small 6" Rs499 / Medium 9" Rs899 / Large 12" Rs1250)
+  { id:17, name:"Tikka",             cat:"classic-pizza", emoji:"🍕", desc:"Classic chicken tikka on tomato sauce & mozzarella.", price:499, priceLabel:"from Rs 499" },
+  { id:18, name:"Fajita",            cat:"classic-pizza", emoji:"🍕", desc:"Fajita-seasoned chicken with peppers & onions.", price:499, priceLabel:"from Rs 499" },
+  { id:19, name:"Tandoori",          cat:"classic-pizza", emoji:"🍕", desc:"Smoky tandoori chicken with classic toppings.", price:499, priceLabel:"from Rs 499" },
+  { id:20, name:"Sicilian",          cat:"classic-pizza", emoji:"🍕", desc:"Sicilian-style with olives, capsicum & rich sauce.", price:499, priceLabel:"from Rs 499" },
+  { id:21, name:"Veggie Lover",      cat:"classic-pizza", emoji:"🥦", desc:"Fresh garden veggies on a classic base.", price:449, priceLabel:"from Rs 449" },
+  { id:22, name:"Cheese Lover",      cat:"classic-pizza", emoji:"🧀", desc:"Loaded with multiple cheese varieties — pure indulgence.", price:449, priceLabel:"from Rs 449" },
+  // ── BEEF BURGERS
+  { id:23, name:"Classy Beef",       cat:"beef-burger",  emoji:"🍔", desc:"Classic beef patty with cheese — single or double patty.", price:420, priceLabel:"Rs 420 / Rs 650" },
+  { id:24, name:"Jalapeño Spark",    cat:"beef-burger",  emoji:"🌶️", desc:"Spicy jalapeños, beef patty & special sauce.", price:450, priceLabel:"Rs 450 / Rs 699", badge:"hot" },
+  { id:25, name:"The Cheezy Stuff",  cat:"beef-burger",  emoji:"🧀", desc:"Extra cheesy beef burger — melted cheese in every bite.", price:450, priceLabel:"Rs 450 / Rs 699" },
+  { id:26, name:"Beef Heaven",       cat:"beef-burger",  emoji:"🍔", desc:"The ultimate beef experience — layered and stacked.", price:450, priceLabel:"Rs 450 / Rs 699", badge:"new" },
+  // ── FRIED BURGERS
+  { id:27, name:"Chicken Patty",     cat:"fried-burger", emoji:"🍗", desc:"Crispy fried chicken patty in a toasted sesame bun.", price:230, priceLabel:"Rs 230" },
+  { id:28, name:"Zingo",             cat:"fried-burger", emoji:"🍔", desc:"Crunchy fried chicken with coleslaw & mayo.", price:350, priceLabel:"Rs 350", badge:"hot" },
+  { id:29, name:"Special Zingo",     cat:"fried-burger", emoji:"🍔", desc:"Zingo with extra sauce, pickles & jalapeños.", price:399, priceLabel:"Rs 399" },
+  { id:30, name:"Jalapeño Burger",   cat:"fried-burger", emoji:"🌶️", desc:"Fried chicken with fiery jalapeño sauce.", price:399, priceLabel:"Rs 399", badge:"hotdeal" },
+  // ── GRILLED BURGERS
+  { id:31, name:"Cheese Lover Grilled", cat:"grilled-burger", emoji:"🥩", desc:"Grilled beef patty smothered in melted cheese.", price:550, priceLabel:"Rs 550" },
+  { id:32, name:"Cheese Jalapeño Combo", cat:"grilled-burger", emoji:"🌶️", desc:"Grilled patty with jalapeños & cheese sauce.", price:599, priceLabel:"Rs 599", badge:"hot" },
+  // ── DONER
+  { id:33, name:"Classic Doner (Small)", cat:"doner",    emoji:"🌯", desc:"Classic doner wrap — small size, big flavor.", price:550, priceLabel:"Rs 550" },
+  { id:34, name:"Classic Doner (Medium)", cat:"doner",   emoji:"🌯", desc:"Classic doner wrap — medium size.", price:999, priceLabel:"Rs 999" },
+  { id:35, name:"Signature Doner (Small)", cat:"doner",  emoji:"🌯", desc:"Signature spiced doner — small size.", price:599, priceLabel:"Rs 599", badge:"new" },
+  { id:36, name:"Signature Doner (Medium)", cat:"doner", emoji:"🌯", desc:"Signature spiced doner — medium size.", price:1050, priceLabel:"Rs 1,050" },
+  // ── WRAPS & SPIN ROLL
+  { id:37, name:"Crunchy Wrap",      cat:"wraps",        emoji:"🌯", desc:"Crispy fried chicken with fresh veggies in a flour wrap.", price:499, priceLabel:"Rs 499" },
+  { id:38, name:"Grilled Wrap",      cat:"wraps",        emoji:"🌯", desc:"Grilled chicken with sauce & veggies wrapped fresh.", price:499, priceLabel:"Rs 499" },
+  { id:39, name:"Animal Wrap",       cat:"wraps",        emoji:"🌯", desc:"Loaded animal-style wrap — extra sauces & toppings.", price:599, priceLabel:"Rs 599", badge:"hot" },
+  { id:40, name:"Spin Roll",         cat:"wraps",        emoji:"🥙", desc:"Signature spin roll — crispy & packed with flavor.", price:499, priceLabel:"Rs 499" },
+  // ── PASTA
+  { id:41, name:"Flaming Pasta",     cat:"pasta",        emoji:"🍝", desc:"Spicy arrabbiata sauce with chicken chunks & herbs.", price:300, priceLabel:"Rs 300 / Rs 550", badge:"chefspecial" },
+  { id:42, name:"Special Pasta",     cat:"pasta",        emoji:"🍝", desc:"Chef's special pasta with a rich blended sauce.", price:350, priceLabel:"Rs 350 / Rs 599" },
+  { id:43, name:"Creamy Crunchy Pasta", cat:"pasta",     emoji:"🍝", desc:"Creamy white sauce pasta with a satisfying crunch.", price:420, priceLabel:"Rs 420 / Rs 699" },
+  // ── APPETIZER
+  { id:44, name:"Nuggets (10 pcs)",  cat:"appetizer",    emoji:"🍗", desc:"Crispy golden chicken nuggets — 10 pieces.", price:450, priceLabel:"Rs 450" },
+  { id:45, name:"Crispy Bites",      cat:"appetizer",    emoji:"🍗", desc:"Bite-sized crispy chicken pieces.", price:399, priceLabel:"Rs 399" },
+  { id:46, name:"Jalapeño Bites",    cat:"appetizer",    emoji:"🌶️", desc:"Spicy jalapeño-stuffed crispy bites.", price:450, priceLabel:"Rs 450", badge:"hot" },
+  { id:47, name:"Boneless Thigh",    cat:"appetizer",    emoji:"🍗", desc:"Juicy boneless chicken thigh, seasoned & fried.", price:250, priceLabel:"Rs 250" },
+  // ── FRIES
+  { id:48, name:"Plain Fries",       cat:"fries",        emoji:"🍟", desc:"Classic crispy salted fries.", price:250, priceLabel:"Rs 250" },
+  { id:49, name:"Masala Fries",      cat:"fries",        emoji:"🍟", desc:"Fries tossed in our signature masala spice blend.", price:270, priceLabel:"Rs 270" },
+  { id:50, name:"Loaded Fries",      cat:"fries",        emoji:"🍟", desc:"Fries topped with cheese sauce & jalapeños.", price:450, priceLabel:"Rs 450", badge:"mostordered" },
+  { id:51, name:"Crispy Loaded Fries", cat:"fries",      emoji:"🍟", desc:"Extra crispy fries fully loaded with toppings.", price:499, priceLabel:"Rs 499" },
+  { id:52, name:"Animal Fries",      cat:"fries",        emoji:"🍟", desc:"Animal-style fries — sauced, cheesed, and fully stacked.", price:649, priceLabel:"Rs 649", badge:"new" },
+  // ── WINGS
+  { id:53, name:"Grilled Wings",     cat:"wings",        emoji:"🍗", desc:"Smoky grilled chicken wings.", price:230, priceLabel:"Rs 230 / Rs 430" },
+  { id:54, name:"Flaming Wings",     cat:"wings",        emoji:"🔥", desc:"Fiery hot sauce wings — not for the faint-hearted.", price:270, priceLabel:"Rs 270 / Rs 499", badge:"hot" },
+  { id:55, name:"BBQ Wings",         cat:"wings",        emoji:"🍗", desc:"Sticky BBQ glazed chicken wings.", price:270, priceLabel:"Rs 270 / Rs 499" },
+  // ── DEALS
+  { id:56, name:"Deal No. 1",        cat:"deals",        emoji:"🎁", desc:"1 Zingo + 1 Buddy drink.", price:399, priceLabel:"Rs 399", badge:"hotdeal" },
+  { id:57, name:"Deal No. 2",        cat:"deals",        emoji:"🎁", desc:"3 Zingo burgers + 1 Litre drink.", price:1199, priceLabel:"Rs 1,199" },
+  { id:58, name:"Deal No. 3",        cat:"deals",        emoji:"🎁", desc:"2 Flaming Pasta + 1 x 500ml drink.", price:690, priceLabel:"Rs 690" },
+  { id:59, name:"Deal No. 4",        cat:"deals",        emoji:"🎁", desc:"1 Medium Pizza + 1 x 500ml drink.", price:980, priceLabel:"Rs 980" },
+  { id:60, name:"Deal No. 5",        cat:"deals",        emoji:"🎁", desc:"1 Large Pizza + 1 x 1.5 Litre drink.", price:1399, priceLabel:"Rs 1,399", badge:"new" },
+  { id:61, name:"Deal No. 6",        cat:"deals",        emoji:"🎁", desc:"2 Large Pizzas + 1 x 1.5 Litre drink.", price:2599, priceLabel:"Rs 2,599" },
+  // ── DRINKS
+  { id:62, name:"Cold Drink 345ml",  cat:"drinks",       emoji:"🥤", desc:"Chilled Pepsi, 7UP or Mirinda — 345ml.", price:90, priceLabel:"Rs 90" },
+  { id:63, name:"Cold Drink 500ml",  cat:"drinks",       emoji:"🥤", desc:"Chilled soft drink — 500ml bottle.", price:120, priceLabel:"Rs 120" },
+  { id:64, name:"Cold Drink 1 Ltr",  cat:"drinks",       emoji:"🥤", desc:"Large chilled soft drink — 1 Litre.", price:180, priceLabel:"Rs 180" },
+  { id:65, name:"Cold Drink 1.5 Ltr",cat:"drinks",       emoji:"🥤", desc:"Family-size chilled soft drink — 1.5 Litre.", price:220, priceLabel:"Rs 220" },
+  { id:66, name:"Small Water",       cat:"drinks",       emoji:"💧", desc:"Chilled mineral water — small.", price:90, priceLabel:"Rs 90" },
+  { id:67, name:"Large Water",       cat:"drinks",       emoji:"💧", desc:"Chilled mineral water — large.", price:130, priceLabel:"Rs 130" },
+];
+
+const DELIVERY_CHARGE = 200;
+let cart = {};
+
+// PAGE SWITCHING
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  // update nav active states
+  ['home','menu','deals','reviews','info','about','contact'].forEach(p => {
+    const el = document.getElementById('nav-' + p);
+    const mob = document.getElementById('mob-' + p);
+    if (el) el.classList.toggle('active', p === name);
+    if (mob) mob.classList.toggle('active', p === name);
+  });
+  return false;
+}
+
+// BADGE HTML
+function badgeHTML(item) {
+  if (item.badge === 'new') return '<span class="badge-new">New</span>';
+  if (item.badge === 'hot') return '<span class="badge-hot">🔥</span>';
+  if (item.badge === 'bestseller') return '<span class="badge-bestseller">🔥 Best Seller</span>';
+  if (item.badge === 'mostordered') return '<span class="badge-mostordered">⭐ Most Ordered</span>';
+  if (item.badge === 'chefspecial') return '<span class="badge-chefspecial">🧀 Chef Special</span>';
+  if (item.badge === 'hotdeal') return '<span class="badge-hotdeal">⚡ Hot Deal</span>';
+  return '';
+}
+
+// MENU RENDER
+function renderMenu(cat) {
+  const grid = document.getElementById('menuGrid');
+  if (!grid) return;
+  const items = cat === 'all' ? MENU : MENU.filter(m => m.cat === cat);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">${item.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">
+          ${item.name}
+          ${badgeHTML(item)}
+        </div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">${item.priceLabel || 'Rs ' + item.price.toLocaleString()}</div>
+          <button class="add-btn" onclick="addToCart(${item.id}, this)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// HOME MENU PREVIEW — tabbed
+function renderHomeMenu(cat) {
+  const grid = document.getElementById('homeMenuGrid');
+  if (!grid) return;
+  const FEATURED_ALL = [1, 8, 28, 41, 50, 54, 56, 23]; // fan picks
+  const items = cat === 'all'
+    ? MENU.filter(m => FEATURED_ALL.includes(m.id))
+    : MENU.filter(m => m.cat === cat);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">${item.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">
+          ${item.name}
+          ${badgeHTML(item)}
+        </div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">${item.priceLabel || 'Rs ' + item.price.toLocaleString()}</div>
+          <button class="add-btn" onclick="addToCart(${item.id}, this)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// DEALS PAGE RENDER
+function renderDeals() {
+  const grid = document.getElementById('dealsGrid');
+  if (!grid) return;
+  const deals = MENU.filter(m => m.cat === 'deals');
+  grid.innerHTML = deals.map(item => `
+    <div class="deal-card">
+      <div class="deal-card-img">${item.emoji}</div>
+      <div class="deal-card-body">
+        <div class="deal-card-name">${item.name} ${badgeHTML(item)}</div>
+        <div class="deal-card-desc">${item.desc}</div>
+        <div class="deal-card-footer">
+          <div class="deal-card-price">${item.priceLabel || 'Rs ' + item.price.toLocaleString()}</div>
+          <button class="deal-order-btn" onclick="addToCart(${item.id}, this); document.getElementById('cartModal').classList.add('open');">Order Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchHomeTab(btn) {
+  document.querySelectorAll('.home-menu-preview .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHomeMenu(btn.dataset.hcat);
+}
+
+// STAR RATING
+const starsInput = document.getElementById('reviewStarsInput');
+if (starsInput) {
+  starsInput.querySelectorAll('span').forEach(star => {
+    star.addEventListener('mouseover', () => {
+      const val = +star.dataset.star;
+      starsInput.querySelectorAll('span').forEach(s => s.classList.toggle('active', +s.dataset.star <= val));
+    });
+    star.addEventListener('mouseout', () => {
+      const cur = +starsInput.dataset.rating;
+      starsInput.querySelectorAll('span').forEach(s => s.classList.toggle('active', +s.dataset.star <= cur));
+    });
+    star.addEventListener('click', () => {
+      starsInput.dataset.rating = star.dataset.star;
+      starsInput.querySelectorAll('span').forEach(s => s.classList.toggle('active', +s.dataset.star <= +star.dataset.star));
+    });
+  });
+}
+
+// REVIEW SUBMIT
+function submitReview() {
+  const name = document.getElementById('rName').value.trim();
+  const item = document.getElementById('rItem').value;
+  const text = document.getElementById('rText').value.trim();
+  const rating = +document.getElementById('reviewStarsInput').dataset.rating;
+  if (!name || !text || !rating) { alert('Please fill your name, write a review, and pick a star rating!'); return; }
+  // Build WhatsApp message for review
+  const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  const msg = `⭐ *New Review — MR ZEZO*\n\n👤 *${name}*\n🍽️ Tried: ${item || 'Not specified'}\n${stars}\n\n"${text}"\n\nSent via website review form.`;
+  window.open(`https://wa.me/923151031046?text=${encodeURIComponent(msg)}`, '_blank');
+  document.getElementById('reviewSuccess').style.display = 'block';
+  document.getElementById('rName').value = '';
+  document.getElementById('rItem').value = '';
+  document.getElementById('rText').value = '';
+  document.getElementById('reviewStarsInput').dataset.rating = 0;
+  document.getElementById('reviewStarsInput').querySelectorAll('span').forEach(s => s.classList.remove('active'));
+}
+
+// CONTACT FORM SUBMIT
+function submitContactForm() {
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const subject = document.getElementById('cSubject').value;
+  const message = document.getElementById('cMessage').value.trim();
+  if (!name || !message) { alert('Please enter your name and a message!'); return; }
+  const msg = `📨 *Website Message — MR ZEZO*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone || 'Not provided'}\n📌 *Subject:* ${subject || 'General'}\n\n💬 *Message:*\n${message}`;
+  window.open(`https://wa.me/923151031046?text=${encodeURIComponent(msg)}`, '_blank');
+  document.getElementById('contactSuccess').style.display = 'block';
+  document.getElementById('cName').value = '';
+  document.getElementById('cPhone').value = '';
+  document.getElementById('cSubject').value = '';
+  document.getElementById('cMessage').value = '';
+}
+
+function addToCart(id, btn) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCart();
+  btn.textContent = '✓'; btn.style.background = '#25D366';
+  setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 600);
+}
+
+function updateCart() {
+  const subtotal = Object.entries(cart).reduce((s,[id,q]) => s + (MENU.find(m=>m.id==id)?.price||0)*q, 0);
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  const grand = subtotal + (count > 0 ? DELIVERY_CHARGE : 0);
+  document.getElementById('cartCount').textContent = count;
+  if(document.getElementById('cartSubtotal')) document.getElementById('cartSubtotal').textContent = `Rs ${subtotal.toLocaleString()}`;
+  document.getElementById('cartTotal').textContent = `Rs ${grand.toLocaleString()}`;
+  document.getElementById('cartBar').classList.toggle('visible', count > 0);
+  document.body.classList.toggle('has-cart', count > 0);
+  renderCartItems();
+  updateWhatsAppLink();
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const entries = Object.entries(cart).filter(([,q])=>q>0);
+  if (!entries.length) { container.innerHTML = `<div class="empty-cart"><div class="icon">🛒</div><p>Your cart is empty.<br>Head to the menu and add some items!</p></div>`; return; }
+  container.innerHTML = entries.map(([id,qty]) => {
+    const item = MENU.find(m=>m.id==id);
+    return `<div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">Rs ${(item.price*qty).toLocaleString()}</div>
+      </div>
+      <div class="cart-qty">
+        <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id]||0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCart();
+}
+
+function updateWhatsAppLink() {
+  const entries = Object.entries(cart).filter(([,q])=>q>0);
+  const note = document.getElementById('cartNote')?.value || '';
+  const name = document.getElementById('chkName')?.value.trim() || '';
+  const phone = document.getElementById('chkPhone')?.value.trim() || '';
+  const address = document.getElementById('chkAddress')?.value.trim() || '';
+  const landmark = document.getElementById('chkLandmark')?.value.trim() || '';
+  const subtotal = Object.entries(cart).reduce((s,[id,q])=>s+(MENU.find(m=>m.id==id)?.price||0)*q,0);
+  const grand = subtotal + (entries.length > 0 ? DELIVERY_CHARGE : 0);
+
+  let msg = `🍕 *New Order — MR ZEZO*\n\n`;
+  msg += `👤 *Name:* ${name || '—'}\n📞 *Phone:* ${phone || '—'}\n📍 *Address:* ${address || '—'}\n`;
+  if (landmark) msg += `🧭 *Landmark:* ${landmark}\n`;
+  msg += `\n🛍️ *Order:*\n`;
+  entries.forEach(([id,qty]) => { const item=MENU.find(m=>m.id==id); msg+=`• ${item.name} x${qty} — Rs ${(item.price*qty).toLocaleString()}\n`; });
+  msg += `\n🛒 *Subtotal: Rs ${subtotal.toLocaleString()}*\n🚚 *Delivery: Rs ${DELIVERY_CHARGE}*\n💰 *Grand Total: Rs ${grand.toLocaleString()}*`;
+  if (note.trim()) msg += `\n\n📝 *Notes:* ${note.trim()}`;
+  msg += `\n\nPlease confirm my order. Thank you!`;
+  document.getElementById('whatsappBtn').href = `https://wa.me/923151031046?text=${encodeURIComponent(msg)}`;
+}
+
+function validateCheckout(e) {
+  const fields = [
+    { id: 'chkName', label: 'Full Name' },
+    { id: 'chkPhone', label: 'Phone Number' },
+    { id: 'chkAddress', label: 'Delivery Address' }
+  ];
+  let firstInvalid = null;
+  let missing = [];
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const empty = !el.value.trim();
+    el.classList.toggle('input-error', empty);
+    if (empty) { missing.push(f.label); if (!firstInvalid) firstInvalid = el; }
+  });
+  if (missing.length) {
+    e.preventDefault();
+    e.stopPropagation();
+    alert('Please fill in the required field(s) before checking out: ' + missing.join(', '));
+    if (firstInvalid) { firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstInvalid.focus(); }
+    return false;
+  }
+  // Valid — let the WhatsApp tab open, then clear the cart & form in this tab
+  setTimeout(clearCartAfterCheckout, 400);
+}
+
+function clearCartAfterCheckout() {
+  cart = {};
+  updateCart();
+  ['chkName','chkPhone','chkAddress','chkLandmark'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('input-error'); }
+  });
+  const noteEl = document.getElementById('cartNote');
+  if (noteEl) noteEl.value = '';
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+['chkName','chkPhone','chkAddress'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', () => { if (el.value.trim()) el.classList.remove('input-error'); });
+});
+
+// TABS (menu page only)
+document.querySelectorAll('#page-menu .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#page-menu .tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(btn.dataset.cat);
+  });
+});
+
+// CART MODAL
+document.getElementById('viewCartBtn').addEventListener('click', ()=>document.getElementById('cartModal').classList.add('open'));
+document.getElementById('closeModal').addEventListener('click', ()=>document.getElementById('cartModal').classList.remove('open'));
+document.getElementById('cartModal').addEventListener('click', e=>{ if(e.target===document.getElementById('cartModal')) document.getElementById('cartModal').classList.remove('open'); });
+document.getElementById('cartNote').addEventListener('input', updateWhatsAppLink);
+['chkName','chkPhone','chkAddress','chkLandmark'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateWhatsAppLink);
+});
+document.getElementById('whatsappBtn').addEventListener('click', validateCheckout);
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', ()=>{ hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+function closeMob() { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }
+
+// INIT
+renderMenu('all');
+renderHomeMenu('all');
+renderDeals();
+</script>
+</body>
+</html>
